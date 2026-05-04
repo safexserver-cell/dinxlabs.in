@@ -669,15 +669,20 @@
                 <!-- banner end -->
 
                 <!-- PHP Success/Error Messages -->
-                <?php
-                if (isset($_GET['status'])) {
-                    if ($_GET['status'] == 'success') {
-                        echo '<div class="container"><div class="alert alert-success">Thank you! Your message has been sent successfully. We will contact you soon.</div></div>';
-                    } elseif ($_GET['status'] == 'error') {
-                        echo '<div class="container"><div class="alert alert-error">Sorry, there was an error sending your message. Please try again or contact us directly.</div></div>';
-                    }
-                }
-                ?>
+                <!-- JS Success/Error Messages -->
+                <div id="status-message"></div>
+                <script>
+                    document.addEventListener('DOMContentLoaded', function() {
+                        const urlParams = new URLSearchParams(window.location.search);
+                        const status = urlParams.get('status');
+                        const statusMessage = document.getElementById('status-message');
+                        if (status === 'success') {
+                            statusMessage.innerHTML = '<div class="container"><div class="alert alert-success">Thank you! Your message has been sent successfully. We will contact you soon.</div></div>';
+                        } else if (status === 'error') {
+                            statusMessage.innerHTML = '<div class="container"><div class="alert alert-error">Sorry, there was an error sending your message. Please try again or contact us directly.</div></div>';
+                        }
+                    });
+                </script>
 
                 <!-- contact form -->
                 <!-- contact form -->
@@ -689,24 +694,24 @@
             
             <!-- Full Name -->
             <div class="col-lg-6 mil-up">
-                <input type="text" name="name" placeholder="Full Name – (required)" required value="<?php echo isset($_POST['name']) ? htmlspecialchars($_POST['name']) : ''; ?>">
+                <input type="text" name="name" placeholder="Full Name – (required)" required>
             </div>
             
             <!-- Email -->
             <div class="col-lg-6 mil-up">
-                <input type="email" name="email" placeholder="Email (required)" required value="<?php echo isset($_POST['email']) ? htmlspecialchars($_POST['email']) : ''; ?>">
+                <input type="email" name="email" placeholder="Email (required)" required>
             </div>
             
             <!-- Phone -->
             <div class="col-lg-12 mil-up">
                 <div class="phone-input-group">
-                    <input type="tel" class="phone-input" name="phone" placeholder="Phone (required)" required value="<?php echo isset($_POST['phone']) ? htmlspecialchars($_POST['phone']) : ''; ?>">
+                    <input type="tel" class="phone-input" name="phone" placeholder="Phone (required)" required>
                 </div>
             </div>
             
             <!-- Business Name / Company (optional) -->
             <div class="col-lg-12 mil-up">
-                <input type="text" name="company" placeholder="Business Name / Company (optional)" value="<?php echo isset($_POST['company']) ? htmlspecialchars($_POST['company']) : ''; ?>">
+                <input type="text" name="company" placeholder="Business Name / Company (optional)">
             </div>
             
             <!-- Service Interested In (required dropdown) -->
@@ -717,30 +722,46 @@
 <div class="col-lg-12 mil-up">
     <label style="font-weight: 500; margin-bottom: 5px; display:block;">Service Interested In – <span style="color:#ff0000;">*</span></label>
     <div class="service-checkboxes-two-cols">
-        <?php
-        $servicesList = [
-            "Performance Marketing (Ads)",
-            "Website Development",
-            "SEO",
-            "Video Editing",
-            "Graphic Designing",
-            "Social Media Management",
-            "WhatsApp / Email Marketing",
-            "Personal Branding",
-            "Business & Compliance Services",
-            "Other Services"
-        ];
-        $i = 0;
-        foreach ($servicesList as $serviceOption) {
-            $checked = (isset($_POST['service']) && in_array($serviceOption, $_POST['service'])) ? 'checked' : '';
-            $floatClass = ($i % 2 == 0) ? 'left-col' : 'right-col';
-            echo '<label class="checkbox-col '.$floatClass.'">
-                    <span class="service-text">'.htmlspecialchars($serviceOption).'</span>
-                    <input class="cek" type="checkbox" name="service[]" value="'.htmlspecialchars($serviceOption).'" '.$checked.'>
-                  </label>';
-            $i++;
-        }
-        ?>
+        <label class="checkbox-col left-col">
+            <span class="service-text">Performance Marketing (Ads)</span>
+            <input class="cek" type="checkbox" name="service[]" value="Performance Marketing (Ads)">
+        </label>
+        <label class="checkbox-col right-col">
+            <span class="service-text">Website Development</span>
+            <input class="cek" type="checkbox" name="service[]" value="Website Development">
+        </label>
+        <label class="checkbox-col left-col">
+            <span class="service-text">SEO</span>
+            <input class="cek" type="checkbox" name="service[]" value="SEO">
+        </label>
+        <label class="checkbox-col right-col">
+            <span class="service-text">Video Editing</span>
+            <input class="cek" type="checkbox" name="service[]" value="Video Editing">
+        </label>
+        <label class="checkbox-col left-col">
+            <span class="service-text">Graphic Designing</span>
+            <input class="cek" type="checkbox" name="service[]" value="Graphic Designing">
+        </label>
+        <label class="checkbox-col right-col">
+            <span class="service-text">Social Media Management</span>
+            <input class="cek" type="checkbox" name="service[]" value="Social Media Management">
+        </label>
+        <label class="checkbox-col left-col">
+            <span class="service-text">WhatsApp / Email Marketing</span>
+            <input class="cek" type="checkbox" name="service[]" value="WhatsApp / Email Marketing">
+        </label>
+        <label class="checkbox-col right-col">
+            <span class="service-text">Personal Branding</span>
+            <input class="cek" type="checkbox" name="service[]" value="Personal Branding">
+        </label>
+        <label class="checkbox-col left-col">
+            <span class="service-text">Business & Compliance Services</span>
+            <input class="cek" type="checkbox" name="service[]" value="Business & Compliance Services">
+        </label>
+        <label class="checkbox-col right-col">
+            <span class="service-text">Other Services</span>
+            <input class="cek" type="checkbox" name="service[]" value="Other Services">
+        </label>
     </div>
 </div>
 
@@ -749,7 +770,7 @@
             <div class="col-lg-12 mil-up">
     <textarea name="message" 
         placeholder="Tell Us More About Your Business (optional)" 
-        style="padding-top: 30px;"><?php echo isset($_POST['message']) ? htmlspecialchars($_POST['message']) : ''; ?></textarea>
+        style="padding-top: 30px;"></textarea>
 </div>
 
             <!-- Privacy note -->

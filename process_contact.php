@@ -15,13 +15,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
     // Validate required fields
     if (empty($name) || empty($email) || empty($phone) || empty($services)) {
-        header("Location: contact.php?status=error");
+        header("Location: contact.html?status=error");
         exit;
     }
     
     // Validate email
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        header("Location: contact.php?status=error");
+        header("Location: contact.html?status=error");
         exit;
     }
     
@@ -76,7 +76,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $responseData = json_decode($response, true);
         if ($responseData && $responseData['ok']) {
             // Success - redirect back with success status
-            header("Location: contact.php?status=success");
+            header("Location: contact.html?status=success");
             exit;
         }
     }
@@ -86,12 +86,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     error_log("HTTP Code: " . $httpCode);
     error_log("Response: " . $response);
     
-    header("Location: contact.php?status=error");
+    header("Location: contact.html?status=error");
     exit;
     
 } else {
     // If not POST request, redirect to contact page
-    header("Location: contact.php");
+    header("Location: contact.html");
     exit;
 }
 ?>
