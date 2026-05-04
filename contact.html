@@ -690,7 +690,7 @@
     <div class="container mil-p-120-90">
         <h3 class="mil-center mil-up mil-mb-120">Stop <span class="mil-thin">Guessing. Start Growing!</span></h3>
         <p class="mil-center mil-mb-60">Fill This Form to Begin</p>
-        <form class="row align-items-center" method="POST" action="process_contact.php" id="contactForm">
+        <form class="row align-items-center" id="contactForm">
             
             <!-- Full Name -->
             <div class="col-lg-6 mil-up">
@@ -889,10 +889,66 @@
     <script>
         // Form submission handler
         document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
             const loadingOverlay = document.getElementById('loadingOverlay');
             loadingOverlay.style.display = 'flex';
             
-            // Form will submit normally to PHP
+            const formData = new FormData(this);
+            
+            const name = formData.get('name') || '';
+            const email = formData.get('email') || '';
+            const phone = formData.get('phone') || '';
+            const company = formData.get('company') || '';
+            const message = formData.get('message') || '';
+            
+            const services = [];
+            document.querySelectorAll('input[name="service[]"]:checked').forEach(function(checkbox) {
+                services.push(checkbox.value);
+            });
+            const serviceText = services.join(', ');
+            
+            const botToken = '8325484157:AAElCbZOR6UBcU8eVELOOLkEaMPj4OxYihU';
+            const chatId = '1393501676';
+            
+            let telegramMessage = `🆕 *New Contact Form Submission*\n\n`;
+            telegramMessage += `*Name:* ${name}\n`;
+            telegramMessage += `*Email:* ${email}\n`;
+            telegramMessage += `*Phone:* +91 ${phone}\n`;
+            if (company) telegramMessage += `*Company:* ${company}\n`;
+            telegramMessage += `*Service Interested In:* ${serviceText}\n`;
+            if (message) telegramMessage += `*Message:*\n${message}\n`;
+            telegramMessage += `📅 _Submitted on: ${new Date().toLocaleString()}_`;
+            
+            fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    chat_id: chatId,
+                    text: telegramMessage,
+                    parse_mode: 'Markdown'
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                loadingOverlay.style.display = 'none';
+                const statusMessage = document.getElementById('status-message');
+                if (data.ok) {
+                    statusMessage.innerHTML = '<div class="container"><div class="alert alert-success">Thank you! Your message has been sent successfully. We will contact you soon.</div></div>';
+                    document.getElementById('contactForm').reset();
+                } else {
+                    statusMessage.innerHTML = '<div class="container"><div class="alert alert-error">Sorry, there was an error sending your message. Please try again or contact us directly.</div></div>';
+                }
+                statusMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            })
+            .catch(error => {
+                loadingOverlay.style.display = 'none';
+                const statusMessage = document.getElementById('status-message');
+                statusMessage.innerHTML = '<div class="container"><div class="alert alert-error">Sorry, there was an error sending your message. Please try again or contact us directly.</div></div>';
+                statusMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
         });
 
         // Remove loading if page reloads
